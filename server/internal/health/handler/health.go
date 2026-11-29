@@ -4,10 +4,11 @@ import (
 	"context"
 	"log/slog"
 
+	"github.com/gin-gonic/gin"
+
 	"backend/internal/health/service"
 	"backend/internal/requestid"
 	"backend/internal/response"
-	"github.com/gin-gonic/gin"
 )
 
 type healthService interface {

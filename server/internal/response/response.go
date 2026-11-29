@@ -4,8 +4,9 @@ import (
 	"log/slog"
 	"net/http"
 
-	"backend/internal/requestid"
 	"github.com/gin-gonic/gin"
+
+	"backend/internal/requestid"
 )
 
 type Response struct {

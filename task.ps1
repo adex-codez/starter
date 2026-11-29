@@ -42,6 +42,8 @@ Commands:
   migrate-status          Check migration status
   generate                Generate sqlc code
   tidy                    Tidy go modules
+  lint                    Run golangci-lint
+  lint-fix                Apply safe lint fixes
 
 Examples:
   .\task.ps1 build
@@ -60,5 +62,7 @@ switch ($Task) {
     "migrate-status" { Invoke-ServerTask "migrate-status.ps1" }
     "generate"       { Invoke-ServerTask "generate.ps1" }
     "tidy"           { Invoke-ServerTask "tidy.ps1" }
+    "lint"           { Invoke-ServerTask "lint.ps1" }
+    "lint-fix"       { Invoke-ServerTask "lint-fix.ps1" }
     default           { Show-Help }
 }

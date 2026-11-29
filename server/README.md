@@ -121,6 +121,10 @@ On PowerShell, use `task.ps1` for common development commands:
 .\task.ps1 migrate-status
 ```
 
+## Linting
+
+Lint configuration lives in `.golangci.yml`. `.\task.ps1 lint` runs golangci-lint over the module, and `make lint` does the same where GNU Make is available. `.\task.ps1 lint-fix` applies the fixes golangci-lint can make safely. CI runs the same check on every push to `main` and every pull request.
+
 ## Migrations for future schema changes
 
 Add Goose migration files to `db/migrations` before running these commands. The health endpoint does not require migrations.

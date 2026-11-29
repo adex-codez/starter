@@ -10,9 +10,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/gin-gonic/gin"
+
 	"backend/internal/config"
 	"backend/internal/response"
-	"github.com/gin-gonic/gin"
 )
 
 type fakeHealthRepository struct{ err error }

@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"log/slog"
 	"os"
 	"os/signal"
@@ -26,10 +27,16 @@ func main() {
 	}
 	slog.SetDefault(logger)
 
+	if err := run(); err != nil {
+		slog.Error("server failed", "error", err)
+		os.Exit(1)
+	}
+}
+
+func run() error {
 	cfg, err := config.Load()
 	if err != nil {
-		slog.Error("failed to load config", "error", err)
-		os.Exit(1)
+		return fmt.Errorf("load config: %w", err)
 	}
 	if cfg.Server.StartupTimeout <= 0 {
 		cfg.Server.StartupTimeout = config.DefaultStartupTimeout
@@ -42,8 +49,7 @@ func main() {
 	defer cancel()
 	db, err := database.NewPostgres(startupCtx, cfg.Database)
 	if err != nil {
-		slog.Error("failed to connect to database", "error", err)
-		os.Exit(1)
+		return fmt.Errorf("connect to database: %w", err)
 	}
 	defer db.Close()
 	slog.Info("connected to database")
@@ -51,8 +57,7 @@ func main() {
 	healthRepository := repository.NewHealthRepository(db)
 	routes, err := router.New(healthRepository, cfg.Server)
 	if err != nil {
-		slog.Error("failed to create router", "error", err)
-		os.Exit(1)
+		return fmt.Errorf("create router: %w", err)
 	}
 	httpServer := server.New(cfg.Server.Address(), routes, cfg.Server.ShutdownTimeout)
 
@@ -61,7 +66,7 @@ func main() {
 
 	slog.Info("starting server", "addr", cfg.Server.Address(), "mode", cfg.Server.Mode)
 	if err := httpServer.Run(ctx); err != nil {
-		slog.Error("server stopped with error", "error", err)
-		os.Exit(1)
+		return fmt.Errorf("run server: %w", err)
 	}
+	return nil
 }

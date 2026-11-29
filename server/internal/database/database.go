@@ -4,8 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	"backend/internal/config"
 	"github.com/jackc/pgx/v5/pgxpool"
+
+	"backend/internal/config"
 )
 
 func NewPostgres(ctx context.Context, cfg config.DatabaseConfig) (*pgxpool.Pool, error) {

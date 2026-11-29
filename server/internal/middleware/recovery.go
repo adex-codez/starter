@@ -4,8 +4,9 @@ import (
 	"log/slog"
 	"runtime/debug"
 
-	"backend/internal/response"
 	"github.com/gin-gonic/gin"
+
+	"backend/internal/response"
 )
 
 // Recovery turns a panic into a 500 instead of a dropped connection. The log

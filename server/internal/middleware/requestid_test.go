@@ -5,8 +5,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"backend/internal/requestid"
 	"github.com/gin-gonic/gin"
+
+	"backend/internal/requestid"
 )
 
 func TestRequestIDGeneratesAndEchoesID(t *testing.T) {

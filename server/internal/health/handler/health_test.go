@@ -7,9 +7,10 @@ import (
 	"net/http/httptest"
 	"testing"
 
+	"github.com/gin-gonic/gin"
+
 	"backend/internal/health/service"
 	"backend/internal/response"
-	"github.com/gin-gonic/gin"
 )
 
 type fakeHealthService struct {

@@ -1,12 +1,13 @@
 package router
 
 import (
+	"github.com/gin-gonic/gin"
+
 	"backend/internal/config"
 	"backend/internal/health/handler"
 	"backend/internal/health/repository"
 	"backend/internal/health/service"
 	"backend/internal/middleware"
-	"github.com/gin-gonic/gin"
 )
 
 func New(db repository.HealthRepository, cfg config.ServerConfig) (*gin.Engine, error) {

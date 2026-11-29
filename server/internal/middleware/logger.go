@@ -5,8 +5,9 @@ import (
 	"net/http"
 	"time"
 
-	"backend/internal/requestid"
 	"github.com/gin-gonic/gin"
+
+	"backend/internal/requestid"
 )
 
 // probePaths are polled by orchestrators several times a minute. Their

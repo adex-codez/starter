@@ -15,9 +15,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/gin-gonic/gin"
+
 	"backend/internal/requestid"
 	"backend/internal/service"
-	"github.com/gin-gonic/gin"
 )
 
 func parseCodes(t *testing.T) []string {

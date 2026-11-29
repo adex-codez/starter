@@ -7,8 +7,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"backend/internal/requestid"
 	"github.com/gin-gonic/gin"
+
+	"backend/internal/requestid"
 )
 
 // requestIDCounter keeps generated IDs unique if the system entropy source
